@@ -1,0 +1,94 @@
+<view class="page">
+  <view wx:if="{{showAddTip}}" class="add-tip-wrap">
+    <view class="add-tip">
+      <view class="add-tip-arrow" style="{{addTipArrowStyle}}"></view>
+      <text class="add-tip-text">点击“···”添加到我的小程序，方便下次访问</text>
+      <view class="add-tip-close" catchtap="closeAddTip">×</view>
+    </view>
+  </view>
+  <view class="hero">
+    <view class="eyebrow">PRODUCT ROI</view>
+    <view class="title">商品 ROI 计算器</view>
+    <view class="sub">商家测成本收益，达人测带货预算，快速判断保本线和目标利润。</view>
+    <view class="tabs">
+      <button class="tab {{merchantClass}}" data-mode="merchant" bindtap="switchMode">商家端</button>
+      <button class="tab {{creatorClass}}" data-mode="creator" bindtap="switchMode">达人端</button>
+    </view>
+  </view>
+
+  <view class="main-tabs">
+    <button class="main-tab {{calcViewClass}}" data-view="calculate" bindtap="switchView">计算</button>
+    <button class="main-tab {{historyViewClass}}" data-view="history" bindtap="switchView">历史</button>
+    <button class="main-tab {{shareViewClass}}" data-view="share" bindtap="switchView">分享</button>
+  </view>
+
+  <view wx:if="{{showCalcView}}">
+  <view class="panel">
+    <view class="panel-title">输入数据 <text class="tag">{{modeName}}</text></view>
+    <view class="field-grid">
+      <view class="field"><text>售价</text><input type="digit" value="{{price}}" placeholder="请输入" data-key="price" bindinput="onInput" /></view>
+      <view wx:if="{{showMerchantFields}}" class="field"><text>商品成本</text><input type="digit" value="{{cost}}" placeholder="请输入" data-key="cost" bindinput="onInput" /></view>
+      <view wx:if="{{showMerchantFields}}" class="field"><text>平台扣点 %</text><input type="digit" value="{{platformRate}}" placeholder="请输入" data-key="platformRate" bindinput="onInput" /></view>
+      <view wx:if="{{showMerchantFields}}" class="field"><text>退货率 %</text><input type="digit" value="{{refundRate}}" placeholder="请输入" data-key="refundRate" bindinput="onInput" /></view>
+      <view wx:if="{{showMerchantFields}}" class="field"><text>其他成本/单</text><input type="digit" value="{{otherCost}}" placeholder="请输入" data-key="otherCost" bindinput="onInput" /></view>
+      <view wx:if="{{showMerchantFields}}" class="field"><text>{{targetRateLabel}}</text><input type="digit" value="{{targetProfitRate}}" placeholder="请输入" data-key="targetProfitRate" bindinput="onInput" /></view>
+      <view wx:if="{{showCreator}}" class="field"><text>达人佣金率 %</text><input type="digit" value="{{commissionRate}}" placeholder="请输入" data-key="commissionRate" bindinput="onInput" /></view>
+      <view wx:if="{{showCreator}}" class="field"><text>退货率 %</text><input type="digit" value="{{refundRate}}" placeholder="请输入" data-key="refundRate" bindinput="onInput" /></view>
+      <view wx:if="{{showCreator}}" class="field"><text>提现手续费率 %</text><input type="digit" value="{{withdrawRate}}" placeholder="请输入" data-key="withdrawRate" bindinput="onInput" /></view>
+      <view wx:if="{{showCreator}}" class="field"><text>{{targetRateLabel}}</text><input type="digit" value="{{creatorTargetProfitRate}}" placeholder="请输入" data-key="creatorTargetProfitRate" bindinput="onInput" /></view>
+    </view>
+    <view class="actions">
+      <button class="primary calc-btn" bindtap="startCalculate">计算</button>
+      <button class="save-btn" bindtap="saveCalculation">保存</button>
+    </view>
+  </view>
+
+  <view class="metrics">
+    <view class="metric"><text class="label">{{m1Label}}</text><text class="value {{m1Status}}">{{m1Value}}</text><text class="note">{{m1Note}}</text></view>
+    <view class="metric"><text class="label">{{m2Label}}</text><text class="value {{m2Status}}">{{m2Value}}</text><text class="note">{{m2Note}}</text></view>
+    <view class="metric"><text class="label">{{m3Label}}</text><text class="value {{m3Status}}">{{m3Value}}</text><text class="note">{{m3Note}}</text></view>
+    <view class="metric"><text class="label">{{m4Label}}</text><text class="value">{{m4Value}}</text><text class="note">{{m4Note}}</text></view>
+    <view wx:if="{{showM5}}" class="metric"><text class="label">{{m5Label}}</text><text class="value">{{m5Value}}</text><text class="note">{{m5Note}}</text></view>
+  </view>
+
+  <view class="panel dark">
+    <view class="panel-title">投手建议</view>
+    <view class="advice">{{advice}}</view>
+  </view>
+  <view class="ad-placeholder">
+    <text>广告位预留</text>
+  </view>
+  </view>
+
+  <view wx:if="{{showHistoryView}}" class="panel">
+    <view class="panel-title">测算历史 <button wx:if="{{hasHistory}}" class="clear-btn" bindtap="clearHistory">清空</button></view>
+    <view wx:if="{{noHistory}}" class="empty">暂无历史，完成测算后点击“保存”。</view>
+    <view wx:for="{{histories}}" wx:key="id" class="history-card">
+      <view class="history-top">
+        <view>
+          <text class="history-mode">{{item.title || item.modeName}}</text>
+          <text wx:if="{{item.title}}" class="history-type">{{item.modeName}}</text>
+        </view>
+        <text class="history-time">{{item.time}}</text>
+      </view>
+      <view class="history-row"><text>售价</text><text>{{item.price}}</text></view>
+      <view class="history-row"><text>{{item.mainLabel}}</text><text class="good">{{item.mainValue}}</text></view>
+      <view class="history-row"><text>{{item.roiLabel}}</text><text>{{item.roiValue}}</text></view>
+      <view class="history-advice">{{item.advice}}</view>
+    </view>
+    <view class="ad-placeholder">
+      <text>广告位预留</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showShareView}}" class="panel share-panel">
+    <view class="panel-title">分享小程序</view>
+    <view class="share-title">把 ROI 计算器分享给同事或达人</view>
+    <view class="share-desc">对方打开后可以直接输入数据测算成本收益，无需登录。</view>
+    <button class="primary share-btn" open-type="share">分享给微信好友</button>
+    <button class="contact-btn" open-type="contact" show-message-card="true" send-message-title="商品 ROI 计算器">联系客服</button>
+    <view class="ad-placeholder">
+      <text>广告位预留</text>
+    </view>
+  </view>
+</view>

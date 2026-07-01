@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "商品 ROI 计算器",
+    "navigationBarBackgroundColor": "#111318",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#eef1f7"
+  },
+  "sitemapLocation": "sitemap.json"
+}
